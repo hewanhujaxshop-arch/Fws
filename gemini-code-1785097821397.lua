@@ -12,7 +12,7 @@ task.spawn(function()
     local ReplicatedStorage = game:GetService("ReplicatedStorage")
     local remote = nil
     
-    print("🔥 MEMULAI DETEKSI & SPAM AUTOBUY SEJAK DETIK 0...")
+    print("🔥 MEMULAI DETEKSI & SPAM AUTOBUY SEJC DETIK 0...")
     
     while true do
         -- Jika remote belum ketemu, cari secara instan tanpa WaitForChild
@@ -64,15 +64,23 @@ local WEBHOOK_URL = "https://discord.com/api/webhooks/1518684281009082410/lnR6K5
 
 local function triggerAccountSwitch()
     print("🚀 Seed terbeli! Kirim sinyal ganti akun ke Termux...")
+    
+    -- Tulis penanda sinyal
     pcall(function()
         if writefile then
             writefile("next_account.txt", "DONE")
+            writefile("../next_account.txt", "DONE")
         end
     end)
     
     task.wait(1)
+    
+    -- Paksa keluar/shutdown game
     pcall(function()
         game:Shutdown()
+    end)
+    pcall(function()
+        os.exit()
     end)
 end
 
